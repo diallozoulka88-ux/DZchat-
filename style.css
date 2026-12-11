@@ -23,7 +23,57 @@ body {
 
 .topbar h1 {
   font-size: 27px;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 18px;
+}
+
+.welcome,
+.auth,
+.composer,
+.feed {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+
+.welcome h2 {
+  color: #0755d9;
+  margin-bottom: 10px;
+}
+
+.auth h2,
+.composer h3,
+.feed h2 {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 7px;
   font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce2ed;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font: inherit;
+  background: white;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
 }
 
 button {
@@ -34,52 +84,41 @@ button {
   color: white;
   font-weight: bold;
   cursor: pointer;
+  margin: 4px 3px 4px 0;
 }
 
-.topbar button {
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#logoutBtn {
   background: white;
   color: #0755d9;
 }
 
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 18px;
-}
-
-.welcome, .composer, .feed {
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  margin-bottom: 18px;
-  box-shadow: 0 3px 12px #0000000c;
-}
-
-.welcome h2 {
-  margin-bottom: 10px;
+#authMessage {
+  margin-top: 12px;
   color: #0755d9;
+  line-height: 1.5;
 }
 
-.composer h3, .feed h2 {
-  margin-bottom: 15px;
-}
-
-textarea {
-  width: 100%;
-  min-height: 100px;
-  padding: 14px;
-  border: 1px solid #dce2ed;
-  border-radius: 10px;
-  resize: vertical;
-  font-family: inherit;
-  margin-bottom: 12px;
-}
-
-#posts p {
+.post {
   background: #f0f4fb;
   padding: 15px;
   border-radius: 10px;
-  margin-top: 10px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.post strong {
+  display: block;
+  color: #0755d9;
+  margin-bottom: 8px;
+}
+
+.post p {
+  line-height: 1.5;
 }
 
 .bottom-nav {
@@ -95,8 +134,16 @@ textarea {
   font-size: 13px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 @media (max-width: 400px) {
   .bottom-nav {
     font-size: 11px;
   }
+
+  main {
+    padding: 12px;
   }
+}
