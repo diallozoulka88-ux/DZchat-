@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header class="topbar">
-    <h1>DZchat</h1>
-    <button id="profileBtn">Mon profil</button>
+    <h1>🐺 DZchat</h1>
+    <button id="logoutBtn" hidden>Déconnexion</button>
   </header>
 
   <main>
@@ -20,16 +21,48 @@
       <p>Connecte-toi au monde, partage tes moments.</p>
     </section>
 
-    <section class="composer">
+    <section class="auth">
+      <h2>Ton compte DZchat</h2>
+
+      <label for="authMethod">Méthode de connexion</label>
+      <select id="authMethod">
+        <option value="email">Adresse e-mail</option>
+        <option value="phone">Numéro de téléphone</option>
+      </select>
+
+      <input id="emailInput" type="email"
+        placeholder="Ton adresse e-mail">
+
+      <input id="phoneInput" type="tel"
+        placeholder="Téléphone avec indicatif, ex. +226..."
+        hidden>
+
+      <input id="passwordInput" type="password"
+        placeholder="Mot de passe">
+
+      <button id="signupBtn">Créer un compte</button>
+      <button id="loginBtn">Se connecter</button>
+
+      <input id="otpInput" type="text"
+        placeholder="Code de vérification"
+        hidden>
+
+      <button id="verifyBtn" hidden>Vérifier le code</button>
+
+      <p id="authMessage"></p>
+    </section>
+
+    <section class="composer" id="composer" hidden>
       <h3>Créer une publication</h3>
-      <textarea id="postText" placeholder="Quoi de neuf ?"></textarea>
+      <textarea id="postText"
+        placeholder="Quoi de neuf ?"></textarea>
       <button id="publishBtn">Publier</button>
     </section>
 
     <section class="feed">
       <h2>Fil d'actualité</h2>
       <div id="posts">
-        <p>Bienvenue dans la communauté DZchat !</p>
+        <p>Connecte-toi pour voir les publications.</p>
       </div>
     </section>
   </main>
@@ -42,8 +75,8 @@
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js"></script>
-</body>
-    </html>
-  
+  <script src="script.js"></script>
 
+</body>
+  </html>
+          
