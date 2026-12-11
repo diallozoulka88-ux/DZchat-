@@ -31,3 +31,11 @@ document.getElementById("profileBtn").addEventListener("click", () => {
   alert("Bienvenue sur ton espace profil DZchat !");
 });
   
+
+const SUPABASE_URL = "https://twcycdcuvyxwmpdyuwgk.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_IxUMx1NABlj3pp5jCTQjKg_4oZ4Pm8a";
+    const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
